@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WattFlash</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap">
@@ -94,8 +94,8 @@ const T={ar:{now:'التعرفة الحالية',per:'لكل kWh',apps:'الأج
 en:{now:'Price now',per:'per kWh',apps:'Cost per load',nowS:'Now',peak:'Peak',alert:'Alert',set:'Settings',lang:'Language',plan:'Electricity plan',tou:'Time-of-use (TOU)',ulo:'Ultra-low overnight (ULO)',t1:'Tiered: tier 1',t2:'Tiered: tier 2',cityL:'City (in Ontario)',kwh:'Energy per load for each appliance (kWh)',add:'Add appliance',auto:'Change screens every 8 seconds',done:'Done',full:'Full screen',src:'Electricity prices apply from November 1, 2026 to October 31, 2027, before delivery, tax and the rebate. Appliance costs are estimates. Sources:',
  low:'Lowest cost',mid:'Medium cost',high:'Highest cost',flat:'Flat price',up:'Price goes up',down:'Price goes down',same:'Same price all day',good:'Good time to run appliances',wait:'Wait until',save:'save',hi:'High',lo:'Low',pp:'Precip',load:'Loading weather',nowx:'Weather unavailable',old:'Check the OEB site for new prices',none:'No results',name:'Appliance name',del:'Delete',nw:'New',on:'Online',off:'Offline',scr:'Screen'}};
 const AP={washer:['الغسالة','Washer'],dish:['غسالة الصحون','Dishwasher'],dryer:['النشافة','Dryer']};
-const DEF={lang:'ar',plan:'tou',auto:true,city:{ar:'لندن',en:'London',lat:42.9834,lon:-81.233},apps:[{k:'washer',kwh:.5},{k:'dish',kwh:1},{k:'dryer',kwh:3}]};
-DEF.lang=/^ar/i.test(navigator.language)?'ar':'en';let S={...DEF};try{S={...DEF,...JSON.parse(localStorage.getItem('wattflash')||'{}')}}catch{}
+const DEF={lang:'en',plan:'tou',auto:true,city:{ar:'لندن',en:'London',lat:42.9834,lon:-81.233},apps:[{k:'washer',kwh:.5},{k:'dish',kwh:1},{k:'dryer',kwh:3}]};
+let S={...DEF};try{S={...DEF,...JSON.parse(localStorage.getItem('wattflash')||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem('wattflash',JSON.stringify(S))}catch{}};
 const $=i=>document.getElementById(i),t=k=>T[S.lang][k],all=(q,f)=>document.querySelectorAll(q).forEach(f),setv=(k,f)=>all(`[data-v=${k}]`,f);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
